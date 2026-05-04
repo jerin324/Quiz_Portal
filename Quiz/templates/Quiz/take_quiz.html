@@ -1,0 +1,33 @@
+{% extends 'Quiz/base.html' %}
+
+{% block title %}{{ quiz.title }} | Quiz Portal{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ quiz.title }}</h1>
+    <p>{{ quiz.description }}</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    {% for block in question_blocks %}
+        <div class="card">
+            <h2>Question {{ forloop.counter }}</h2>
+            <p>{{ block.question.question }}</p>
+            {% for option in block.options %}
+                <label>
+                    <input type="radio" name="question_{{ block.question.id }}" value="{{ option.id }}">
+                    {{ option.option }}
+                </label>
+            {% endfor %}
+        </div>
+    {% empty %}
+        <div class="card">
+            <p class="muted">This quiz does not have any questions yet.</p>
+        </div>
+    {% endfor %}
+    {% if question_blocks %}
+        <button type="submit">Submit Quiz</button>
+    {% endif %}
+</form>
+{% endblock %}

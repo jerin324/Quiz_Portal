@@ -1,0 +1,15 @@
+{% extends 'Quiz/base.html' %}
+
+{% block title %}Registration | Quiz Portal{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Registration</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register</button>
+        <a class="button secondary" href="{% url 'login' %}">Already registered</a>
+    </form>
+</div>
+{% endblock %}

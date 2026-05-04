@@ -1,0 +1,37 @@
+{% extends 'Quiz/base.html' %}
+
+{% block title %}Result | Quiz Portal{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Result</h1>
+    <p><strong>Quiz:</strong> {{ attempt.quiz.title }}</p>
+    <p><strong>Score:</strong> {{ attempt.score }} / {{ attempt.total_questions }} ({{ attempt.percentage }}%)</p>
+    <p><strong>Position:</strong> {{ position }}</p>
+    <a class="button" href="{% url 'dashboard' %}">Back to dashboard</a>
+</div>
+
+<div class="card">
+    <h2>Leaderboard</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Position</th>
+                <th>Participant</th>
+                <th>Score</th>
+                <th>Submitted</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in leaderboard %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ item.participant.name }}</td>
+                    <td>{{ item.score }} / {{ item.total_questions }}</td>
+                    <td>{{ item.submitted_at }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

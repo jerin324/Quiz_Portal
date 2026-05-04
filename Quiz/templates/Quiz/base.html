@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Quiz Portal{% endblock %}</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fb; color: #172033; }
+        .nav { background: #172033; color: white; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .nav a { color: white; text-decoration: none; margin-left: 16px; }
+        .container { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+        .card { background: white; border: 1px solid #dde5f0; border-radius: 8px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 22px rgba(23, 32, 51, 0.06); }
+        .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        label { display: block; font-weight: 700; margin: 12px 0 6px; }
+        input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #b9c5d6; border-radius: 6px; }
+        button, .button { display: inline-block; border: 0; border-radius: 6px; background: #2563eb; color: white; padding: 10px 16px; text-decoration: none; cursor: pointer; }
+        .button.secondary { background: #475569; }
+        .messages { margin-bottom: 16px; }
+        .message { padding: 10px 12px; background: #dcfce7; border: 1px solid #86efac; border-radius: 6px; }
+        .errorlist { color: #b91c1c; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #dde5f0; text-align: left; }
+        .muted { color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <strong>Quiz Portal</strong>
+        <div>
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'participant_profile' %}">Profile</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </div>
+    <main class="container">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

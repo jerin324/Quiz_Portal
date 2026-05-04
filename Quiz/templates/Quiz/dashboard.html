@@ -1,0 +1,26 @@
+{% extends 'Quiz/base.html' %}
+
+{% block title %}Dashboard | Quiz Portal{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Welcome, {{ participant.name }}</h1>
+    <p class="muted">{{ participant.student_class }} | {{ participant.institution }}</p>
+</div>
+
+<div class="grid">
+    {% for quiz in quizzes %}
+        <div class="card">
+            <h2>{{ quiz.title }}</h2>
+            <p>{{ quiz.description }}</p>
+            <p class="muted">{{ quiz.questions.count }} questions</p>
+            <a class="button" href="{% url 'take_quiz' quiz.id %}">Participate</a>
+        </div>
+    {% empty %}
+        <div class="card">
+            <h2>No quizzes available</h2>
+            <p class="muted">Admin can add quizzes, questions, and options from the admin panel.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'Quiz/base.html' %}
+
+{% block title %}Participant Information | Quiz Portal{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Participant Information</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+</div>
+{% endblock %}
